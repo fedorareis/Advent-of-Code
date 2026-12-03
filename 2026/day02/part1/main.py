@@ -1,16 +1,21 @@
 with open("./input.txt") as f:
-    ids = {}
+    waypoints = "roygbv"
+    waypoints_length = len(waypoints)
+    current_way = "r"
+    current_pos = 0
     result = 0
     for line in f:
         line = line.strip()
-        if line in ids:
-            ids[line] = ids[line] + 1
-        else:
-            ids[line] = 1
+        for char in line:
+            if char == current_way:
+                result = result + waypoints_length
+                continue
+            new_pos = waypoints.find(char)
+            if new_pos < current_pos:
+                result = result + (waypoints_length - (current_pos - new_pos))
+            else:
+                result = result + (new_pos - current_pos)
+            current_pos = new_pos
+            current_way = char
 
-    sorted_ids = []
-    for k, v in sorted(ids.items(), key=lambda item: item[1], reverse=True):
-        sorted_ids.append(int(k))
-
-    result = sorted_ids[0] * sorted_ids[1] * sorted_ids[2]
     print(result)
